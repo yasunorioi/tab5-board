@@ -1,0 +1,14 @@
+## tab5-board — shared M5Stack Tab5 (ESP32-P4) display/board bring-up HAL.
+##
+## Consumed by tab5-caster and tab5-client via a git dependency. Its own managed
+## dependency (the ILI9881C vendor driver) is pulled transitively into whichever
+## app depends on tab5-board.
+version: "0.1.0"
+description: "M5Stack Tab5 (ESP32-P4) display + board bring-up HAL (MIPI-DSI ILI9881C panel, ST7123 touch init, board power/I2C)."
+url: "https://github.com/yasunorioi/tab5-board"
+dependencies:
+  idf: ">=5.4"
+  # Tab5 5" MIPI-DSI panel vendor driver. display.c / tab5_ili9881c_init.c build
+  # the Tab5-specific init table on top of it. esp_lcd_mipi_dsi / esp_ldo_regulator
+  # are in-tree (P4-only) and come via esp_lcd / esp_hw_support.
+  espressif/esp_lcd_ili9881c: "^1.1.0"
